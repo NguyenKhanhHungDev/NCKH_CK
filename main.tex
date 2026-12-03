@@ -1,0 +1,39 @@
+% ==============================================================================
+% FILE CHÍNH - ĐỒ ÁN CUỐI KỲ MÔN PHƯƠNG PHÁP NGHIÊN CỨU KHOA HỌC TRONG CNTT
+% Biểu mẫu: Thuyết minh đề tài nghiên cứu khoa học cấp trường của sinh viên (SGU)
+% ==============================================================================
+\documentclass[12pt, a4paper]{article}
+
+\input{config/preamble}
+\input{config/metadata}
+
+\begin{document}
+
+% --- Trang bìa (không đánh số trang) ---
+\input{sections/00_bia}
+
+% --- Bắt đầu đánh số trang từ trang 1 của Thuyết minh ---
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% --- Quốc hiệu, Tiêu ngữ & Mục 1–7 ---
+\input{sections/01_thong_tin_chung}
+
+% --- Mục 8 (Tình hình nghiên cứu) & Mục 9 (Tính cấp thiết) ---
+\input{sections/02_tong_quan_cap_thiet}
+
+% --- Mục 10 (Mục tiêu), Mục 11 (Đối tượng & phạm vi), Mục 12 (Phương pháp) ---
+\input{sections/03_muc_tieu_pham_vi_pp}
+
+% --- Mục 13 (Nội dung & tiến độ), Mục 14 (Sản phẩm), Mục 15 (Ứng dụng & phát triển) ---
+\input{sections/04_noi_dung_tien_do_sp}
+
+% --- Mục 16 (Dự trù kinh phí) & Khung ký xác nhận ---
+\input{sections/05_kinh_phi_xac_nhan}
+
+% --- Danh mục tài liệu tham khảo (Chuẩn học thuật IEEE) ---
+\newpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

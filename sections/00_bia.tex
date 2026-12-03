@@ -1,0 +1,65 @@
+% ==============================================================================
+% TRANG BÌA BÁO CÁO CUỐI KỲ (THEO MẪU KHOA CNTT - TRƯỜNG ĐẠI HỌC SÀI GÒN)
+% ==============================================================================
+\newgeometry{top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.5cm}
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    % Khung viền trang bìa cân đối (tương tự mẫu báo cáo chuẩn)
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2.2pt]
+            ($(current page.north west) + (1.7cm, -1.5cm)$)
+            rectangle
+            ($(current page.south east) + (-1.7cm, 1.5cm)$);
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace*{0.2cm}
+        {\fontsize{14pt}{18pt}\selectfont\bfseries \TenTruong\par}
+        \vspace{0.25cm}
+        {\fontsize{14pt}{18pt}\selectfont\bfseries \TenKhoa\par}
+
+        \vspace{1.1cm}
+        % Logo Trường Đại học Sài Gòn
+        \IfFileExists{assets/logo_sgu.png}{%
+            \includegraphics[width=3.8cm]{assets/logo_sgu.png}\par
+        }{%
+            \fbox{\parbox[c][3.5cm][c]{3.5cm}{\centering\small Logo SGU}}\par
+        }
+
+        \vspace{1.1cm}
+        {\fontsize{16pt}{20pt}\selectfont\bfseries BÁO CÁO\par}
+        \vspace{0.45cm}
+        \begin{minipage}{0.94\textwidth}
+            \centering
+            {\fontsize{13.5pt}{19pt}\selectfont\bfseries MÔN: \TenMonHoc\par}
+        \end{minipage}
+
+        \vspace{1.2cm}
+        \begin{minipage}{0.92\textwidth}
+            \centering
+            {\fontsize{14.5pt}{21pt}\selectfont\bfseries \TenDeTaiInHoa\par}
+        \end{minipage}
+
+        \vspace{1.0cm}
+        {\fontsize{13.5pt}{18pt}\selectfont\bfseries DANH SÁCH THÀNH VIÊN\par}
+        \vspace{0.35cm}
+        {\fontsize{12.5pt}{20pt}\selectfont
+            \CNHoTen\ -- \CNMSSV\ -- \CNLop\par
+            \TVHaiHoTen\ -- \TVHaiMSSV\ -- \TVHaiLop\par
+            \TVBaHoTen\ -- \TVBaMSSV\ -- \TVBaLop\par
+            \TVBonHoTen\ -- \TVBonMSSV\ -- \TVBonLop\par
+            \TVNamHoTen\ -- \TVNamMSSV\ -- \TVNamLop\par
+        }
+
+        \vspace{0.9cm}
+        {\fontsize{13pt}{18pt}\selectfont\bfseries GVHD: \GVHDHoTen\par}
+
+        \vfill
+        {\fontsize{13pt}{18pt}\selectfont\bfseries
+            Thành phố Hồ Chí Minh, ngày \NgayBaoCao\ tháng \ThangBaoCao\ năm \NamBaoCao\par
+        }
+        \vspace*{0.3cm}
+    \end{center}
+\end{titlepage}
+\restoregeometry
