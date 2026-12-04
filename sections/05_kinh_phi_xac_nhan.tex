@@ -6,10 +6,11 @@
 \vspace{2pt}
 
 \begingroup
-\renewcommand{\arraystretch}{1.35}
+\setlength{\extrarowheight}{0pt}
+\renewcommand{\arraystretch}{1.28}
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
-\begin{longtable}{| C{1.1cm} | p{\dimexpr\textwidth-4.8cm-6\tabcolsep-4\arrayrulewidth\relax} | R{3.7cm} |}
+\begin{longtable}{| C{1.1cm} | >{\raggedright\arraybackslash}m{\dimexpr\textwidth-4.8cm-6\tabcolsep-4\arrayrulewidth\relax} | R{3.7cm} |}
     \hline
     \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
         \noindent\rule{0pt}{14pt}%
@@ -36,7 +37,7 @@
     \endlastfoot
 
     % --- Mục 1 ---
-    \multirow{4}{*}{\textbf{1}}
+    \multirow{7}{*}{\textbf{1}}
       & \textbf{Chi tiền công thực hiện đề tài:} (ghi tổng số theo mục này) & \textbf{3.500.000} \\* \cline{2-3}
       & - Thù lao chủ nhiệm đề tài, quản lý chung & 1.500.000 \\* \cline{2-3}
       & - Điều tra, khảo sát ban đầu, xây dựng đề cương, thuyết minh\ldots & 1.000.000 \\* \cline{2-3}
@@ -44,7 +45,7 @@
     \hline
 
     % --- Mục 2 ---
-    \multirow{4}{*}{\textbf{2}}
+    \multirow{5}{*}{\textbf{2}}
       & \textbf{Chi thuê khoán chuyên môn:} (ghi tổng số theo mục này) & \textbf{500.000} \\* \cline{2-3}
       & - Thuê nhập liệu, xử lý số liệu & 500.000 \\* \cline{2-3}
       & - Phân tích mẫu thí nghiệm, đo đạc, xử lý kết quả đo\ldots & 0 \\* \cline{2-3}
@@ -52,8 +53,8 @@
     \hline
 
     % --- Mục 3 ---
-    \multirow{5}{*}{\textbf{3}}
-      & \textbf{Mua nguyên vật liệu:} (ghi tổng số theo mục này -- phải có hóa đơn, xuất VAT nếu vượt quá 200.000đ) & \textbf{1.500.000} \\* \cline{2-3}
+    \multirow{6}{*}{\textbf{3}}
+      & \textbf{Mua nguyên vật liệu:} (ghi tổng số theo mục này -- phải có hóa đơn, xuất VAT nếu vượt quá 200.000 đ) & \textbf{1.500.000} \\* \cline{2-3}
       & - Hóa chất & 0 \\* \cline{2-3}
       & - Dụng cụ & 0 \\* \cline{2-3}
       & - Tài liệu tham khảo & 700.000 \\* \cline{2-3}
@@ -61,8 +62,8 @@
     \hline
 
     % --- Mục 4 ---
-    \multirow{4}{*}{\textbf{4}}
-      & \textbf{Chi phí khác:} (ghi tổng số theo mục này -- phải có hóa đơn, xuất VAT nếu vượt quá 200.000đ) & \textbf{1.500.000} \\* \cline{2-3}
+    \multirow{5}{*}{\textbf{4}}
+      & \textbf{Chi phí khác:} (ghi tổng số theo mục này -- phải có hóa đơn, xuất VAT nếu vượt quá 200.000 đ) & \textbf{1.500.000} \\* \cline{2-3}
       & - Phí tham dự hội nghị/hội thảo & 500.000 \\* \cline{2-3}
       & - In ấn, photo & 500.000 \\* \cline{2-3}
       & - Thuê phương tiện, địa điểm nghiên cứu,\ldots & 500.000 \\
@@ -76,19 +77,14 @@
 % ==============================================================================
 % PHẦN KÝ DUYỆT VÀ XÁC NHẬN
 % ==============================================================================
-\vspace{0.3cm}
+\vspace{0.6cm}
 \noindent
 \begin{minipage}{\textwidth}
-    \noindent
-    \begin{tabularx}{\textwidth}{@{} >{\centering\arraybackslash}X >{\centering\arraybackslash}X @{}}
-        \textit{Ngày \ldots\ldots\ tháng \ldots\ldots\ năm 20\ldots\ldots} &
-        \textit{Ngày \ldots\ldots\ tháng \ldots\ldots\ năm 20\ldots\ldots}
-    \end{tabularx}
-
-    \vspace{4pt}
     \begingroup
     \setlength{\tabcolsep}{4pt}%
     \noindent\begin{tabularx}{\textwidth}{@{} >{\centering\arraybackslash}p{0.19\textwidth} >{\centering\arraybackslash}p{0.31\textwidth} >{\centering\arraybackslash}p{0.24\textwidth} >{\centering\arraybackslash}X @{}}
+        \multicolumn{2}{@{}c@{}}{\textit{Ngày \ldots\ldots\ tháng \ldots\ldots\ năm \NamBaoCao}} &
+        \multicolumn{2}{@{}c@{}}{\textit{Ngày \NgayBaoCao\ tháng \ThangBaoCao\ năm \NamBaoCao}} \\[8pt]
         \textbf{Duyệt của Khoa} &
         \textbf{Xác nhận của Chủ tịch Hội đồng xét duyệt} &
         \textbf{Cán bộ hướng dẫn} &
@@ -99,11 +95,11 @@
     \end{tabularx}%
     \endgroup
 
-    \vspace{2.8cm}
+    \vspace{3.6cm}
     \begin{center}
         \textbf{XÁC NHẬN CỦA \TenTruong}\\[4pt]
         \textbf{TL. HIỆU TRƯỞNG}\\[4pt]
-        \textbf{TRƯỞNG PHÒNG QUẢN LÝ KHOA HỌC}\\[2.4cm]
+        \textbf{TRƯỞNG PHÒNG QUẢN LÝ KHOA HỌC}\\[3.0cm]
         \textbf{\TruongPhongQLKH}
     \end{center}
 \end{minipage}

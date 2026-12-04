@@ -5,61 +5,63 @@
 \begin{titlepage}
     \thispagestyle{empty}
 
-    % Khung viền trang bìa cân đối (tương tự mẫu báo cáo chuẩn)
+    % Khung viền đôi trang bìa chuẩn mực, cân đối
     \begin{tikzpicture}[remember picture, overlay]
-        \draw[line width=2.2pt]
-            ($(current page.north west) + (1.7cm, -1.5cm)$)
+        \draw[line width=2.0pt]
+            ($(current page.north west) + (1.6cm, -1.45cm)$)
             rectangle
-            ($(current page.south east) + (-1.7cm, 1.5cm)$);
+            ($(current page.south east) + (-1.6cm, 1.45cm)$);
+        \draw[line width=0.6pt]
+            ($(current page.north west) + (1.76cm, -1.61cm)$)
+            rectangle
+            ($(current page.south east) + (-1.76cm, 1.61cm)$);
     \end{tikzpicture}
 
     \begin{center}
-        \vspace*{0.2cm}
-        {\fontsize{14pt}{18pt}\selectfont\bfseries \TenTruong\par}
-        \vspace{0.25cm}
-        {\fontsize{14pt}{18pt}\selectfont\bfseries \TenKhoa\par}
+        \vspace*{0.25cm}
+        {\fontsize{14pt}{19pt}\selectfont\bfseries \TenTruong\par}
+        \vspace{0.2cm}
+        {\fontsize{14pt}{19pt}\selectfont\bfseries \TenKhoa\par}
 
-        \vspace{1.1cm}
+        \vspace{0.9cm}
         % Logo Trường Đại học Sài Gòn
         \IfFileExists{assets/logo_sgu.png}{%
-            \includegraphics[width=3.8cm]{assets/logo_sgu.png}\par
+            \includegraphics[width=3.6cm]{assets/logo_sgu.png}\par
         }{%
             \fbox{\parbox[c][3.5cm][c]{3.5cm}{\centering\small Logo SGU}}\par
         }
 
-        \vspace{1.1cm}
+        \vspace{0.9cm}
         {\fontsize{16pt}{20pt}\selectfont\bfseries BÁO CÁO\par}
-        \vspace{0.45cm}
-        \begin{minipage}{0.94\textwidth}
-            \centering
-            {\fontsize{13.5pt}{19pt}\selectfont\bfseries MÔN: \TenMonHoc\par}
-        \end{minipage}
+        \vspace{0.35cm}
+        {\fontsize{13pt}{19pt}\selectfont\bfseries MÔN: \TenMonHoc\par}
 
-        \vspace{1.2cm}
-        \begin{minipage}{0.92\textwidth}
-            \centering
-            {\fontsize{14.5pt}{21pt}\selectfont\bfseries \TenDeTaiInHoa\par}
-        \end{minipage}
+        \vspace{1.05cm}
+        {\fontsize{13.5pt}{21pt}\selectfont\bfseries \TenDeTaiInHoa\par}
 
         \vspace{1.0cm}
-        {\fontsize{13.5pt}{18pt}\selectfont\bfseries DANH SÁCH THÀNH VIÊN\par}
+        {\fontsize{13pt}{18pt}\selectfont\bfseries DANH SÁCH THÀNH VIÊN\par}
         \vspace{0.35cm}
-        {\fontsize{12.5pt}{20pt}\selectfont
-            \CNHoTen\ -- \CNMSSV\ -- \CNLop\par
-            \TVHaiHoTen\ -- \TVHaiMSSV\ -- \TVHaiLop\par
-            \TVBaHoTen\ -- \TVBaMSSV\ -- \TVBaLop\par
-            \TVBonHoTen\ -- \TVBonMSSV\ -- \TVBonLop\par
-            \TVNamHoTen\ -- \TVNamMSSV\ -- \TVNamLop\par
+        {\fontsize{12pt}{17pt}\selectfont
+            \setlength{\extrarowheight}{0pt}%
+            \renewcommand{\arraystretch}{1.22}%
+            \begin{tabular}{@{} l @{\hspace{0.9cm}} c @{\hspace{0.9cm}} l @{}}
+                \CNHoTen    & \CNMSSV    & \CNLop \\
+                \TVHaiHoTen & \TVHaiMSSV & \TVHaiLop \\
+                \TVBaHoTen  & \TVBaMSSV  & \TVBaLop \\
+                \TVBonHoTen & \TVBonMSSV & \TVBonLop \\
+                \TVNamHoTen & \TVNamMSSV & \TVNamLop \\
+            \end{tabular}\par
         }
 
-        \vspace{0.9cm}
+        \vspace{0.95cm}
         {\fontsize{13pt}{18pt}\selectfont\bfseries GVHD: \GVHDHoTen\par}
 
         \vfill
         {\fontsize{13pt}{18pt}\selectfont\bfseries
             Thành phố Hồ Chí Minh, ngày \NgayBaoCao\ tháng \ThangBaoCao\ năm \NamBaoCao\par
         }
-        \vspace*{0.3cm}
+        \vspace*{0.25cm}
     \end{center}
 \end{titlepage}
 \restoregeometry

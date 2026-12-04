@@ -1,35 +1,42 @@
 % ==============================================================================
 % CẤU HÌNH CHUNG (PREAMBLE) - THUYẾT MINH ĐỀ TÀI NCKH SINH VIÊN (ĐH SÀI GÒN)
-% Biên dịch bằng: XeLaTeX + BibTeX (hỗ trợ đầy đủ tiếng Việt & chuẩn IEEE)
+% Biên dịch bằng: XeLaTeX (hỗ trợ đầy đủ tiếng Việt & chuẩn trích dẫn IEEE)
 % ==============================================================================
 
-% --- Trang giấy & căn lề chuẩn mẫu ĐH Sài Gòn (trái 3cm để đóng gáy) ---
+% --- Cỡ chữ chuẩn 13pt giống file Thuyet minh de tai NCKHSV 2025.docx ---
+\usepackage[fontsize=13pt]{scrextend}
+
+% --- Trang giấy & căn lề chuẩn mẫu ĐH Sài Gòn (trái 3cm, phải 1.5cm) ---
 \usepackage[
     a4paper,
-    top=2.0cm,
-    bottom=2.0cm,
+    top=1.8cm,
+    bottom=1.8cm,
     left=3.0cm,
     right=1.5cm,
-    footskip=1.0cm
+    footskip=0.9cm
 ]{geometry}
 
 % --- Font chữ & Ngôn ngữ tiếng Việt (XeLaTeX) ---
 \usepackage{fontspec}
-% Liberation Serif có kích thước tương đương Times New Roman và hiển thị dấu tiếng Việt rất chuẩn trên Linux.
-% Nếu biên dịch trên Windows/macOS có sẵn Times New Roman, bạn có thể đổi thành: \setmainfont{Times New Roman}
+% Liberation Serif có kích thước và nét chữ tương đương 100% Times New Roman, đồng thời hỗ trợ đầy đủ dấu tiếng Việt trên Linux
+% (File Times.TTF cũ trên Linux thiếu dấu tiếng Việt; nếu dùng Windows/macOS có Times New Roman bản mới có thể đổi thành \setmainfont{Times New Roman}).
 \setmainfont{Liberation Serif}
 
 \usepackage{polyglossia}
 \setdefaultlanguage{vietnamese}
 \setotherlanguage{english}
 
-% --- Giãn dòng & đoạn văn ---
+% --- Giãn dòng 1.15 giống file Thuyet minh de tai NCKHSV 2025.docx (line=276/240), thụt đầu dòng & chống mồ côi dòng ---
 \usepackage{setspace}
-\setstretch{1.28}
+\usepackage{indentfirst}
+\setstretch{1.15}
 \setlength{\parindent}{0.8cm}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.5em
 
-% --- Toán học, bảng biểu, màu sắc, hình ảnh, danh sách ---
+% --- Bảng biểu, màu sắc, hình ảnh, danh sách ---
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -42,6 +49,12 @@
 \usepackage{calc}
 \usepackage{tikz}
 \usetikzlibrary{calc}
+
+% Giãn dòng gọn, chống dòng mồ côi & căn đều bảng biểu
+\setlength{\extrarowheight}{1.5pt}
+\renewcommand{\cellalign}{cc}
+\renewcommand{\theadalign}{cc}
+\renewcommand{\theadfont}{\normalsize\bfseries}
 
 % Căn chỉnh mặc định cho danh sách gọn gàng
 \setlist[itemize]{leftmargin=1.2cm, itemsep=2pt, topsep=3pt, parsep=2pt}
@@ -61,14 +74,19 @@
 \renewcommand{\footrulewidth}{0pt}
 \fancyfoot[C]{\thepage}
 
-% --- Trích dẫn tài liệu tham khảo chuẩn học thuật IEEE (bắt buộc theo đề bài) ---
-% Sử dụng BibTeX + kiểu IEEEtran (chuẩn chính thức IEEE, tương thích tốt trên mọi máy & Overleaf)
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage{url}
-\gappto\captionsvietnamese{\renewcommand{\refname}{TÀI LIỆU THAM KHẢO}}
-
-% --- Liên kết PDF (ẩn khung màu khi in ấn) ---
-\usepackage[hidelinks, unicode, plainpages=false, pdfpagelabels=false]{hyperref}
+% --- Trích dẫn & liên kết URL (chuẩn IEEE, ngắt dòng URL sạch tại dấu / - . _) ---
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do.\do_\do?}
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue!70!black,
+    unicode,
+    plainpages=false,
+    pdfpagelabels=false
+]{hyperref}
+\urlstyle{same}
 
 % ==============================================================================
 % CÁC MACRO TIỆN ÍCH CHO BIỂU MẪU NCKH SINH VIÊN
@@ -96,23 +114,30 @@
     }%
 }
 
-% Khối tiêu đề mục chính (1..16) đúng bố cục mẫu ĐH Sài Gòn (chống mồ côi tiêu đề cuối trang)
+% Khối tiêu đề mục chính (1..16) đúng bố cục mẫu ĐH Sài Gòn (chống mồ côi tiêu đề cuối trang, vẫn giữ thụt đầu dòng đều)
 % Cách dùng: \mucchinh{8}{Tình hình nghiên cứu liên quan đến đề tài}{Ghi chú in nghiêng (để trống nếu không có)}
 \makeatletter
 \newcommand{\mucchinh}[3]{%
-    \par\addvspace{8pt}%
+    \par\addvspace{10pt}%
     {\interlinepenalty=10000\noindent\textbf{#1. #2}%
     \if\relax\detokenize{#3}\relax\else
         \space\textit{(#3)}%
     \fi\par}%
-    \nobreak\vspace{3pt}\nobreak\@afterheading%
+    \nobreak\vspace{3pt}\nobreak\@afterindenttrue\@afterheading%
 }
 
-% Tiêu đề tiểu mục (a., b., 8.1., 13.1., 13.2.)
+% Tiêu đề tiểu mục (a., b., c.) - chữ thường đúng phong cách báo cáo mẫu, giữ thụt đầu dòng đều cho đoạn văn bên dưới
 \newcommand{\mucphu}[1]{%
-    \par\addvspace{5pt}%
+    \par\addvspace{6pt}%
+    {\interlinepenalty=10000\noindent\hspace{0.4cm}#1\par}%
+    \nobreak\vspace{2pt}\nobreak\@afterindenttrue\@afterheading%
+}
+
+% Tiêu đề tiểu mục in đậm riêng cho 13.1 và 13.2 (theo đúng biểu mẫu ĐH Sài Gòn)
+\newcommand{\mucphudam}[1]{%
+    \par\addvspace{6pt}%
     {\interlinepenalty=10000\noindent\textbf{#1}\par}%
-    \nobreak\vspace{2pt}\nobreak\@afterheading%
+    \nobreak\vspace{2pt}\nobreak\@afterindenttrue\@afterheading%
 }
 \makeatother
 
